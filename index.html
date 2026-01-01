@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir Sederhana</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background-color: #f0f2f5;
+        }
+
+        /* Container untuk menampung dua kartu */
+        .container {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            max-width: 850px;
+            flex-wrap: wrap; /* Agar responsif di layar kecil */
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            padding: 35px 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            flex: 1; /* Membuat kartu memiliki lebar yang sama */
+            min-width: 320px;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h3 {
+            text-align: center;
+            color: #1a1a1a;
+            margin-bottom: 28px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            margin: 8px 0;
+            border: 2px solid #e4e6eb;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            background-color: #f8f9fa;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Styling area hasil di kartu kanan */
+        #hasil {
+            padding: 18px;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #4b5563;
+            background-color: #f9fafb;
+            border-radius: 10px;
+            border-left: 4px solid #2563eb;
+            min-height: 150px;
+        }
+
+        .diskon {
+            color: #dc2626;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="card">
+            <h3>Input Barang</h3>
+            <input type="text" id="namaBarang" placeholder="Nama Barang">
+            <input type="number" id="hargaBarang" placeholder="Harga Satuan (Rp)">
+            <input type="number" id="jumlahBarang" placeholder="Jumlah Barang">
+            <button onclick="hitung()">Hitung Total</button>
+        </div>
+
+        <div class="card">
+            <h3> Ringkasan Belanja</h3>
+            <div id="hasil">Silahkan masukkan data di sebelah kiri...</div>
+        </div>
+    </div>
+
+    <script src="kasir.js"></script>
+</body>
+
+</html>
